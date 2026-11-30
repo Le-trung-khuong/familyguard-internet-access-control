@@ -1,0 +1,23 @@
+[Unit]
+Description=FamilyGuard DNS Forwarder and TCP Control Service
+After=network-online.target wg-quick@wg0.service
+Wants=network-online.target
+Requires=wg-quick@wg0.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/familyguard
+EnvironmentFile=/etc/familyguard/familyguard.env
+Environment=FAMILYGUARD_BLOCKLIST_FILE=/etc/familyguard/hosts
+ExecStart=/opt/familyguard/dns_forwarder
+Restart=always
+RestartSec=5
+LimitNOFILE=65535
+
+# Ghi log chuẩn systemd journal
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
